@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Descargar video (YT/IG/TT)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+
+    <h1>Descargar video</h1>
+    <p class="hint">Pega una URL de YouTube, Instagram o TikTok.</p>
+
+    <!-- Formulario fijo arriba -->
+    <form method="post" action="{{ url_for('index') }}" class="card">
+      <label for="video_url">URL del video</label>
+      <input
+        id="video_url"
+        name="video_url"
+        type="url"
+        placeholder="https://..."
+        value="{{ url or '' }}"
+        required
+      >
+      <button type="submit">Consultar</button>
+    </form>
+
+    <!-- Mensajes -->
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+        <ul class="flash">
+          {% for m in msgs %}<li>{{ m }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Resultado debajo del formulario -->
+    {% if meta %}
+      <section class="result card">
+        <div class="result-left">
+          <div class="title">{{ meta.display_name }}</div>
+          <div class="meta">
+            {% if meta.upload_date_iso %}
+              <span>Fecha: {{ meta.upload_date_iso }}</span>
+            {% endif %}
+            {% if meta.uploader %}
+              <span>• Autor: {{ meta.uploader }}</span>
+            {% endif %}
+          </div>
+          {% if meta.title and meta.title != meta.display_name %}
+            <div class="subtitle">Título: {{ meta.title }}</div>
+          {% endif %}
+          {% if meta.description %}
+            <details>
+              <summary>Descripción</summary>
+              <p>{{ meta.description }}</p>
+            </details>
+          {% endif %}
+          <div class="src"><a href="{{ meta.original_url }}" target="_blank" rel="noopener">Abrir publicación original</a></div>
+        </div>
+        <div class="result-right">
+          <form method="post" action="{{ url_for('download') }}">
+            <input type="hidden" name="url" value="{{ url }}">
+            <button type="submit" class="download">Descargar MP4</button>
+          </form>
+        </div>
+      </section>
+    {% endif %}
+
+    <footer class="footnote">
+      Usa este recurso respetando términos y derechos del titular del contenido.
+    </footer>
+  </main>
+</body>
+</html>

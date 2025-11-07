@@ -1,0 +1,14 @@
+# Entorno
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Descargas
+downloads/
+*.part
+*.ytdl
+*.webm
+*.mkv
