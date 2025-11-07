@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pokémon Info (P1)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Consulta de Pokémon</h1>
+    <p class="hint">Escribe el nombre de un Pokémon y muestra sus tipos, movimientos e imágenes.</p>
+
+    <!-- Formulario fijo arriba -->
+    <form method="post" action="{{ url_for('index') }}" class="card">
+      <label for="pokemon_name">Nombre del Pokémon</label>
+      <input
+        id="pokemon_name"
+        name="pokemon_name"
+        type="text"
+        placeholder="pikachu, charizard, bulbasaur…"
+        value="{{ last_query or '' }}"
+        autofocus
+        required
+      >
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Mensajes -->
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+        <ul class="flash">
+          {% for m in msgs %}<li>{{ m }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Resultado debajo del formulario -->
+    {% if result %}
+      <section class="card">
+        <h2 class="poke-title">{{ result.name|title }}</h2>
+
+        <!-- Tipos -->
+        <div class="section">
+          <h3>Tipos</h3>
+          {% if result.types %}
+            <ul class="tags">
+              {% for t in result.types %}
+                <li class="tag">{{ t|title }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>—</p>
+          {% endif %}
+        </div>
+
+        <!-- Imágenes -->
+        <div class="section">
+          <h3>Imágenes</h3>
+          <div class="grid-imgs">
+            {% if result.images.front_default %}<img src="{{ result.images.front_default }}" alt="front default">{% endif %}
+            {% if result.images.back_default %}<img src="{{ result.images.back_default }}" alt="back default">{% endif %}
+            {% if result.images.front_shiny %}<img src="{{ result.images.front_shiny }}" alt="front shiny">{% endif %}
+            {% if result.images.back_shiny %}<img src="{{ result.images.back_shiny }}" alt="back shiny">{% endif %}
+          </div>
+        </div>
+
+        <!-- Movimientos -->
+        <div class="section">
+          <h3>Movimientos</h3>
+          {% if result.moves_total > 0 %}
+            <ul class="moves">
+              {% for m in result.moves_preview %}
+                <li>{{ m }}</li>
+              {% endfor %}
+            </ul>
+            {% if result.moves_total > result.moves_preview|length %}
+              <details>
+                <summary>Ver todos ({{ result.moves_total }})</summary>
+                <ul class="moves">
+                  {% for m in result.moves_all %}
+                    <li>{{ m }}</li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endif %}
+          {% else %}
+            <p>—</p>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

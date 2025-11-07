@@ -2,10 +2,6 @@
 .venv/
 env/
 
-# Python
-__pycache__/
-*.pyc
-
 # Descargas
 downloads/
 *.part

@@ -1,4 +1,10 @@
-# Video Downloader
+# Laboratorio 6
+
+## Preguntas
+
+### Pregunta 1: Pokemon Displayer
+
+### Pregunta 2: Video Downloader
 
 ## File Tree
 icc-lab06/
